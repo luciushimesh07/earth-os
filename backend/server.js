@@ -17,6 +17,7 @@ const PORT = process.env.PORT || 5000
 const allowedOrigins = new Set([
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'https://luciushimesh07.github.io',
   ...(process.env.FRONTEND_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
 ])
 app.use(cors({
@@ -185,9 +186,13 @@ app.get('/api/wildfires', async (req, res) => {
 })
 
 // Start server
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`EARTH OS Backend running at http://127.0.0.1:${PORT}`)
-}).on('error', (error) => {
-  console.error('EARTH OS Backend failed to start:', error.message)
-  process.exitCode = 1
-})
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`EARTH OS Backend running on port ${PORT}`)
+  }).on('error', (error) => {
+    console.error('EARTH OS Backend failed to start:', error.message)
+    process.exitCode = 1
+  })
+}
+
+module.exports = app
