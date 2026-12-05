@@ -887,7 +887,7 @@ visibleWildfireIndicesRef.current = visibleWildfireIndices
     let source: CesiumGeoJsonDataSource | null = null
     const addCarbonMap = async () => {
       try {
-        const response = await fetch('/data/countries.geojson', { signal: controller.signal })
+        const response = await fetch(`${import.meta.env.BASE_URL}data/countries.geojson`, { signal: controller.signal })
         if (!response.ok) throw new Error('Country boundaries could not be loaded')
         const geojson = await response.json()
         // The Natural Earth Antarctica ring contains a 360° segment at latitude -90.
@@ -1022,7 +1022,7 @@ visibleWildfireIndicesRef.current = visibleWildfireIndices
     const loadVegetationBoundaries = async () => {
       setVegetationError('')
       try {
-        const response = await fetch('/data/countries.geojson', { signal: controller.signal })
+        const response = await fetch(`${import.meta.env.BASE_URL}data/countries.geojson`, { signal: controller.signal })
         if (!response.ok) throw new Error(`Country boundaries returned ${response.status}`)
         const geojson = await response.json()
         geojson.features = geojson.features.map((feature: { properties: Record<string, unknown>; id?: string }) => ({
@@ -1989,7 +1989,7 @@ useEffect(() => {
 
   const loadRivers = async () => {
     try {
-      const response = await fetch('/data/rivers/rivers-generalized.geojson', { signal: controller.signal })
+      const response = await fetch(`${import.meta.env.BASE_URL}data/rivers/rivers-generalized.geojson`, { signal: controller.signal })
       if (!response.ok) throw new Error(`River network returned ${response.status}`)
       const geojson = await response.json()
       if (cancelled || controller.signal.aborted) return
@@ -2048,7 +2048,7 @@ useEffect(() => {
   const controller = new AbortController()
   const loadCountryBoundaries = async () => {
     try {
-      const response = await fetch('/data/countries.geojson', { signal: controller.signal })
+      const response = await fetch(`${import.meta.env.BASE_URL}data/countries.geojson`, { signal: controller.signal })
 
       if (!response.ok) {
         throw new Error('Unable to load country boundaries')

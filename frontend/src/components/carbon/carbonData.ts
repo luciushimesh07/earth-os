@@ -53,7 +53,7 @@ let carbonArchivePromise: Promise<CarbonDataset> | null = null
 /** Shares one JSON request and parse between the globe carbon layer and Studio. */
 export function loadCarbonArchive() {
   if (!carbonArchivePromise) {
-    carbonArchivePromise = fetch('/data/carbon/co2-emissions-2024-full.json')
+    carbonArchivePromise = fetch(`${import.meta.env.BASE_URL}data/carbon/co2-emissions-2024-full.json`)
       .then(async (response) => {
         if (!response.ok) throw new Error(`Emissions archive returned ${response.status}`)
         return await response.json() as CarbonDataset

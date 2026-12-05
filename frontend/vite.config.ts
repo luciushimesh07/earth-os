@@ -2,10 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react()],
 
   define: {
-    CESIUM_BASE_URL: JSON.stringify('/cesiumStatic/'),
+    CESIUM_BASE_URL: JSON.stringify(`${process.env.VITE_BASE_PATH || '/'}cesiumStatic/`),
   },
   server: {
     proxy: {

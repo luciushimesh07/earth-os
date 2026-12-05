@@ -106,7 +106,7 @@ export default function WildfireAnalyticsStudio({ onClose, onChangeLayer }: { on
   useEffect(() => {
     let active = true
     setError('')
-    fetch('/data/wildfires/cumulative-area-burnt-by-wildfires-by-week.json')
+    fetch(`${import.meta.env.BASE_URL}data/wildfires/cumulative-area-burnt-by-wildfires-by-week.json`)
       .then(async (response) => { if (!response.ok) throw new Error(`Archive request failed (${response.status})`); return response.json() as Promise<FireArchive> })
       .then((data) => { if (active) setArchive(data) })
       .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Unable to load the supplied wildfire archive.') })

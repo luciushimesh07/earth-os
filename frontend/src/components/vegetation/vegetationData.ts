@@ -42,7 +42,7 @@ let vegetationAnalyticsArchivePromise: Promise<VegetationDataset> | null = null
 /** Reuses one validated JSON request across the Analytics Studio session. */
 export function loadVegetationAnalyticsArchive() {
   if (!vegetationAnalyticsArchivePromise) {
-    vegetationAnalyticsArchivePromise = fetch('/data/vegetation/deforestation-agriculture-plantations.json')
+    vegetationAnalyticsArchivePromise = fetch(`${import.meta.env.BASE_URL}data/vegetation/deforestation-agriculture-plantations.json`)
       .then(async (response) => {
         if (!response.ok) throw new Error(`Forest-change archive returned ${response.status}`)
         const dataset = await response.json() as unknown
@@ -134,7 +134,7 @@ export const smallEntityLocatorPoints: Record<string, [number, number]> = {
 
 // Replace this local archive loader with a backend provider when the dataset updates.
 export async function loadVegetationArchive(signal: AbortSignal): Promise<VegetationDataset> {
-  const response = await fetch('/data/vegetation/deforestation-agriculture-plantations.json', { signal })
+  const response = await fetch(`${import.meta.env.BASE_URL}data/vegetation/deforestation-agriculture-plantations.json`, { signal })
   if (!response.ok) throw new Error(`Forest-change archive returned ${response.status}`)
   return await response.json() as VegetationDataset
 }

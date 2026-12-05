@@ -95,7 +95,7 @@ export default function WaterAnalyticsStudio({ onClose, onChangeLayer }: { onClo
   useEffect(() => {
     let active = true
     setError('')
-    fetch('/data/water/slr-impacts_nov2010.json')
+    fetch(`${import.meta.env.BASE_URL}data/water/slr-impacts_nov2010.json`)
       .then(async (response) => { if (!response.ok) throw new Error(`Archive request failed (${response.status})`); return response.json() as Promise<Archive> })
       .then((data) => { if (active) setArchive(data) })
       .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Unable to load the supplied sea-level-rise archive.') })
