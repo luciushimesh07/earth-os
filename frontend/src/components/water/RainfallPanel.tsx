@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { apiUrl } from '../../api'
 
 type RainfallData = {
   source: string
@@ -52,7 +53,7 @@ function RainfallPanel({
         })
 
         const response = await fetch(
-          `/api/water/rainfall?${params}`,
+          apiUrl(`/api/water/rainfall?${params}`),
           { signal: controller.signal }
         )
 

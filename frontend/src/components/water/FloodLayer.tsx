@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { apiUrl } from '../../api'
 
 type FloodData = {
   source: string
@@ -47,7 +48,7 @@ function FloodLayer({
         })
 
         const response = await fetch(
-          `/api/water/flood?${params}`,
+          apiUrl(`/api/water/flood?${params}`),
           { signal: controller.signal }
         )
 

@@ -2,6 +2,7 @@ import booleanPointInPolygon from '@turf/boolean-point-in-polygon'
 import { point } from '@turf/helpers'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import { apiUrl } from './api'
 import type {
   Color as CesiumColor,
   Entity as CesiumEntity,
@@ -1734,7 +1735,7 @@ setSelectedWildfire(null)
         longitude: selectedLocation.longitude.toString(),
       })
 
-      const response = await fetch(`/api/air-quality?${params.toString()}`, { signal: controller.signal })
+      const response = await fetch(apiUrl(`/api/air-quality?${params.toString()}`), { signal: controller.signal })
 
       if (!response.ok) {
         throw new Error(`Air quality API error: ${response.status}`)
@@ -1830,7 +1831,7 @@ useEffect(() => {
     setWildfireError('')
 
     try {
-      const response = await fetch('/api/wildfires', {
+      const response = await fetch(apiUrl('/api/wildfires'), {
         signal: controller.signal,
       })
       const payload = await response.json()
@@ -2132,7 +2133,7 @@ useEffect(() => {
     const timer = window.setTimeout(async () => {
       for (let attempt = 0; attempt < 3; attempt += 1) {
         try {
-          const response = await fetch(`/api/location/reverse?${params}`, {
+          const response = await fetch(apiUrl(`/api/location/reverse?${params}`), {
             signal: controller.signal,
           })
           const result: { name?: string | null; error?: string } = await response.json()

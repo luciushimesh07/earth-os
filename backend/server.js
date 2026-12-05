@@ -14,8 +14,16 @@ const airQualityRoutes = require('./routes/airQuality')
 const futureRoutes = require('./routes/future')
 const PORT = process.env.PORT || 5000
 
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  ...(process.env.FRONTEND_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+])
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true)
+    return callback(new Error('Origin is not allowed by CORS'))
+  },
 }))
 
 app.use(express.json())
@@ -177,7 +185,7 @@ app.get('/api/wildfires', async (req, res) => {
 })
 
 // Start server
-app.listen(PORT, '127.0.0.1', () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`EARTH OS Backend running at http://127.0.0.1:${PORT}`)
 }).on('error', (error) => {
   console.error('EARTH OS Backend failed to start:', error.message)

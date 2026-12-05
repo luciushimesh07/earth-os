@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiUrl } from '../../api'
 
 type Waterway = {
   id: number
@@ -23,7 +24,7 @@ function NearbyWaterwaysPanel({ latitude, longitude }: Props) {
     setWaterways([])
     const params = new URLSearchParams({ latitude: String(latitude), longitude: String(longitude) })
 
-    fetch(`/api/water/nearby-rivers?${params}`, { signal: controller.signal })
+    fetch(apiUrl(`/api/water/nearby-rivers?${params}`), { signal: controller.signal })
       .then(async (response) => {
         const result = await response.json()
         if (!response.ok) throw new Error(result.details || result.error || 'Waterway lookup failed.')

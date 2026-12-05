@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiUrl } from '../../api'
 
 type MarineData = {
   source: string
@@ -34,7 +35,7 @@ function MarinePanel({ latitude, longitude }: Props) {
     setData(null)
     const params = new URLSearchParams({ latitude: String(latitude), longitude: String(longitude) })
 
-    fetch(`/api/water/marine?${params}`, { signal: controller.signal })
+    fetch(apiUrl(`/api/water/marine?${params}`), { signal: controller.signal })
       .then(async (response) => {
         const result = await response.json()
         if (!response.ok) throw new Error(result.details || result.error || 'Marine data request failed.')
